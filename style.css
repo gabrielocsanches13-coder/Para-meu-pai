@@ -1,0 +1,752 @@
+ @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #0d1117;
+    color: #f5f1e8;
+    font-family: 'Montserrat', sans-serif;
+}
+
+
+/* =========================
+   TELA DE ENTRADA
+========================= */
+
+#entrada {
+    position: fixed;
+    inset: 0;
+
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(circle at center, #252b36 0%, #0d1117 65%);
+
+    text-align: center;
+
+    transition: opacity 1.2s ease,
+        visibility 1.2s ease;
+}
+
+#entrada.saindo {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.entrada-conteudo {
+    max-width: 700px;
+    padding: 30px;
+
+    animation: aparecer 1.5s ease;
+}
+
+.pequeno {
+    color: #c7a76c;
+    letter-spacing: 5px;
+    font-size: 11px;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+}
+
+.entrada-conteudo h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(55px, 9vw, 100px);
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.entrada-conteudo>p:not(.pequeno) {
+    color: #b9bec7;
+    line-height: 1.8;
+    max-width: 500px;
+    margin: auto;
+}
+
+button {
+    margin-top: 40px;
+
+    background: #c7a76c;
+    color: #101318;
+
+    border: none;
+    padding: 16px 32px;
+
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+    border-radius: 3px;
+}
+
+button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 30px rgba(199, 167, 108, 0.2);
+}
+
+
+/* =========================
+   SITE
+========================= */
+
+#site {
+    opacity: 0;
+    transition: opacity 1.5s ease;
+}
+
+#site.visivel {
+    opacity: 1;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    padding: 40px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at 50% 30%, #27313d 0%, #11161d 45%, #090c10 100%);
+}
+
+.hero::before {
+    content: "";
+
+    position: absolute;
+
+    width: 600px;
+    height: 600px;
+
+    border-radius: 50%;
+
+    background: rgba(199, 167, 108, 0.05);
+
+    filter: blur(50px);
+}
+
+.coracoes {
+    font-size: 30px;
+
+    margin-bottom: 25px;
+
+    animation: flutuar 3s ease-in-out infinite;
+}
+
+.subtitulo {
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: #c7a76c;
+
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: clamp(75px, 12vw, 150px);
+
+    line-height: 0.8;
+
+    font-weight: 500;
+
+    margin-bottom: 40px;
+}
+
+.introducao {
+    max-width: 600px;
+
+    color: #b5bbc4;
+
+    line-height: 1.8;
+
+    font-size: 16px;
+}
+
+.botao {
+    margin-top: 45px;
+
+    text-decoration: none;
+
+    color: #f5f1e8;
+
+    border-bottom: 1px solid #c7a76c;
+
+    padding-bottom: 8px;
+
+    font-size: 12px;
+
+    letter-spacing: 2px;
+}
+
+
+/* =========================
+   SEÇÕES
+========================= */
+
+.secao {
+    max-width: 1100px;
+
+    margin: auto;
+
+    padding: 130px 30px;
+}
+
+.titulo {
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    margin-bottom: 60px;
+}
+
+.titulo span,
+.numero {
+    color: #c7a76c;
+
+    font-size: 12px;
+
+    letter-spacing: 2px;
+}
+
+.titulo h2 {
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: clamp(38px, 5vw, 65px);
+
+    font-weight: 500;
+}
+
+
+/* =========================
+   CARTA
+========================= */
+
+.carta {
+    max-width: 800px;
+
+    margin-left: auto;
+
+    background: #151b23;
+
+    padding: clamp(35px, 6vw, 80px);
+
+    border: 1px solid #242c36;
+
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.2);
+}
+
+.carta p {
+    color: #c3c7cd;
+
+    line-height: 2;
+
+    font-size: 16px;
+
+    margin-bottom: 25px;
+}
+
+.carta>p:first-child {
+    color: #f5f1e8;
+
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 30px;
+}
+
+.destaque {
+    border-left: 2px solid #c7a76c;
+
+    padding: 20px 25px;
+
+    margin: 40px 0;
+
+    background: rgba(199, 167, 108, 0.04);
+}
+
+.destaque strong {
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 28px;
+
+    color: #e4d2a7;
+
+    font-weight: 500;
+}
+
+.assinatura {
+    margin-top: 50px;
+}
+
+.assinatura strong {
+    color: #e4d2a7;
+}
+
+
+/* =========================
+   BÍBLIA
+========================= */
+
+.biblia {
+    padding: 150px 30px;
+
+    background:
+        linear-gradient(135deg,
+            #1b1c1a,
+            #11130f);
+
+    position: relative;
+}
+
+.biblia-conteudo {
+    max-width: 950px;
+
+    margin: auto;
+}
+
+.tag {
+    color: #c7a76c;
+
+    font-size: 10px;
+
+    letter-spacing: 5px;
+
+    margin-top: 20px;
+}
+
+.biblia h2 {
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: clamp(55px, 8vw, 100px);
+
+    font-weight: 500;
+
+    line-height: 0.9;
+
+    margin: 25px 0 80px;
+}
+
+.versiculo {
+    max-width: 700px;
+
+    padding: 40px;
+
+    border-top: 1px solid #454438;
+
+    border-bottom: 1px solid #454438;
+
+    position: relative;
+}
+
+.aspas {
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 100px;
+
+    line-height: 0.5;
+
+    color: #c7a76c;
+}
+
+.versiculo p {
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: clamp(25px, 4vw, 40px);
+
+    line-height: 1.3;
+
+    margin: 30px 0;
+}
+
+.versiculo span {
+    color: #c7a76c;
+
+    font-size: 11px;
+
+    letter-spacing: 3px;
+}
+
+.segundo {
+    margin: 70px 0 0 auto;
+}
+
+.reflexao {
+    max-width: 600px;
+
+    color: #9da197;
+
+    line-height: 1.8;
+
+    margin: 80px auto 0;
+
+    text-align: center;
+}
+
+
+/* =========================
+   CARDS
+========================= */
+
+.gratidao {
+    text-align: center;
+}
+
+.gratidao .titulo {
+    justify-content: center;
+}
+
+.grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 20px;
+
+    text-align: left;
+}
+
+.card {
+    background: #151b23;
+
+    padding: 45px 30px;
+
+    border: 1px solid #242c36;
+
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+
+    border-color: #c7a76c;
+}
+
+.card span {
+    font-size: 25px;
+}
+
+.card h3 {
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 30px;
+
+    margin: 25px 0 12px;
+}
+
+.card p {
+    color: #9da3ad;
+
+    line-height: 1.7;
+
+    font-size: 14px;
+}
+
+
+/* =========================
+   FINAL
+========================= */
+
+.final {
+    min-height: 90vh;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    background:
+        radial-gradient(circle at center,
+            #2a3038,
+            #0b0e12 65%);
+
+    padding: 50px 30px;
+}
+
+.coracao-final {
+    color: #c7a76c;
+
+    font-size: 40px;
+
+    animation: pulsar 2s infinite;
+}
+
+.final-conteudo>p:first-of-type {
+    color: #c7a76c;
+
+    font-size: 10px;
+
+    letter-spacing: 6px;
+
+    margin: 25px 0;
+}
+
+.final h2 {
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: clamp(65px, 10vw, 130px);
+
+    font-weight: 500;
+
+    line-height: 0.85;
+}
+
+.final-texto {
+    max-width: 500px;
+
+    color: #aeb4bc;
+
+    line-height: 1.8;
+
+    margin: 40px auto;
+}
+
+.linha {
+    display: block;
+
+    width: 60px;
+
+    height: 1px;
+
+    background: #c7a76c;
+
+    margin: 30px auto;
+}
+
+.ultimo {
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 24px;
+}
+
+
+/* =========================
+   ANIMAÇÕES
+========================= */
+
+@keyframes aparecer {
+
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+@keyframes flutuar {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+
+}
+
+@keyframes pulsar {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+
+}
+
+
+/* =========================
+   CELULAR
+========================= */
+
+@media (max-width: 700px) {
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .secao {
+        padding: 90px 20px;
+    }
+
+    .biblia {
+        padding: 100px 20px;
+    }
+
+    .versiculo {
+        padding: 25px;
+    }
+
+    .segundo {
+        margin-top: 40px;
+    }
+
+    .carta {
+        padding: 30px 25px;
+    }
+
+}
+/* =========================
+   AO INFINITO E ALÉM
+========================= */
+
+.infinito {
+    min-height: 100vh;
+    padding: 130px 30px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    background:
+        radial-gradient(circle at center,
+            #26384a,
+            #0b1118 70%);
+
+    overflow: hidden;
+}
+
+.infinito-conteudo {
+    max-width: 950px;
+    width: 100%;
+}
+
+.infinito h2 {
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: clamp(65px, 10vw, 120px);
+
+    font-weight: 500;
+
+    line-height: 0.8;
+
+    margin: 30px 0 60px;
+}
+
+.infinito h2 span {
+    color: #c7a76c;
+}
+
+
+/* FOTO */
+
+.foto-pai {
+    width: min(850px, 100%);
+
+    margin: auto;
+
+    padding: 8px;
+
+    background: #e8e1d2;
+
+    box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.5);
+
+    transform: rotate(-1deg);
+
+    transition: 0.5s;
+}
+
+.foto-pai:hover {
+    transform: rotate(0deg) scale(1.02);
+}
+
+.foto-pai img {
+    display: block;
+
+    width: 100%;
+
+    height: auto;
+}
+
+
+/* MENSAGEM */
+
+.mensagem-infinito {
+    max-width: 650px;
+
+    margin: 55px auto 25px;
+
+    color: #c3c9d0;
+
+    font-size: 17px;
+
+    line-height: 1.9;
+}
+
+.frase-buzz {
+    font-family: 'Cormorant Garamond', serif;
+
+    color: #e4d2a7;
+
+    font-size: 32px;
+
+    margin-top: 30px;
+}
+
+
+/* CELULAR */
+
+@media (max-width: 700px) {
+
+    .infinito {
+        padding: 90px 20px;
+    }
+
+    .foto-pai {
+        padding: 5px;
+    }
+
+    .mensagem-infinito {
+        font-size: 15px;
+    }
+
+    .frase-buzz {
+        font-size: 27px;
+    }
+
+}
